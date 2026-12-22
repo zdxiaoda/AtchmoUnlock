@@ -48,7 +48,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\AtchmoUnlock\AtchmoUnlock.
 bash AtchmoUnlock/AtchmoUnlock.sh
 ```
 
-需要先安装 Wine（`sudo apt install -y wine`）。**请通过脚本启动游戏**，脚本会自动设置 Wine 需要的 `WINEDLLOVERRIDES`。
+需要先安装 Wine（`sudo apt install -y wine`）。**请通过脚本启动游戏**，脚本会自动设置 Wine 需要的 `WINEDLLOVERRIDES`。如果启动后键盘没有反应，请先用鼠标点一下游戏窗口，让它获得焦点（Wine / 窗口管理器的焦点问题）。
 
 菜单选项：
 

@@ -80,6 +80,9 @@ namespace AtchmoMod
                     case "switchcam":
                         TestSwitchCamera();
                         break;
+                    case "input":
+                        DumpInputState();
+                        break;
                     default:
                         DumpUrp();
                         DumpLive();
@@ -96,6 +99,14 @@ namespace AtchmoMod
         private static void Log(string s)
         {
             Plugin.Log.LogInfo("[Diag] " + s);
+        }
+
+        private static void DumpInputState()
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            GameObject sel = es == null ? null : es.currentSelectedGameObject;
+            Log($"input: typing={Hud.IsTypingInInputField()} eventSystem={(es == null ? "null" : es.GetType().Name)} selected={(sel == null ? "null" : sel.name)} selectedPath={(sel == null ? "" : PathOf(sel.transform))} " +
+                $"cursorLock={Cursor.lockState} cursorVisible={Cursor.visible} activeFreeCam={FreeCam.Active} follow={FreeCam.FollowMode} menuOpen={DesktopMenu.IsOpen} videoOpen={VideoMenu.IsOpen}");
         }
 
         private static void TestSwitchCamera()

@@ -690,10 +690,12 @@ namespace AtchmoMod
                     return;
                 case "freecam":
                     FreeCam.SetActive(!FreeCam.Active);
-                    break;
+                    Close(true);
+                    return;
                 case "follow":
                     FreeCam.ToggleFollow();
-                    break;
+                    Close(true);
+                    return;
                 case "pause":
                     TogglePause();
                     break;

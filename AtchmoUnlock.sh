@@ -72,6 +72,7 @@ do_run() {
     [ -f "$game/Atchmo.exe" ] || die "modded copy not found at $game. Run install first."
     command -v wine >/dev/null 2>&1 || die "wine not found. Install it with: sudo apt install -y wine"
 
+    echo "Starting Atchmo... (if the keyboard does not respond, click once inside the game window to focus it)"
     cd "$game"
     export WINEDLLOVERRIDES="winhttp=n,b${WINEDLLOVERRIDES:+;$WINEDLLOVERRIDES}"
     export WINEDEBUG="${WINEDEBUG:--all}"

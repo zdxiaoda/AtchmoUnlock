@@ -48,7 +48,7 @@ You can also right-click `AtchmoUnlock.ps1` → "Run with PowerShell". Requires 
 bash AtchmoUnlock/AtchmoUnlock.sh
 ```
 
-Install Wine first if needed (`sudo apt install -y wine`). **Launch the game through this script** — it sets the `WINEDLLOVERRIDES` variable that Wine requires for BepInEx.
+Install Wine first if needed (`sudo apt install -y wine`). **Launch the game through this script** — it sets the `WINEDLLOVERRIDES` variable that Wine requires for BepInEx. If keyboard input does not respond right after launch, click once inside the game window to give it focus (a Wine / window-manager focus quirk).
 
 Menu options:
 
