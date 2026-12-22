@@ -1,0 +1,29 @@
+# Build intermediates
+src/*/obj/
+src/*/bin/
+
+# Compiled overlay / release packages (published as GitHub Release assets, not tracked)
+dist/
+release/
+*.zip
+
+# Vendored BepInEx binaries (download separately, see README build instructions)
+vendor/bepinex/
+
+# Test install copy (created by test/start_test.sh; contains symlinks to the local game install)
+test/AtchmoMod/
+
+# Test run artifacts
+*.log
+test/**/screenshots/
+test/**/DumpedAssemblies/
+
+# Screenshots / binary docs (keep source repository text-only)
+docs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+*.user
