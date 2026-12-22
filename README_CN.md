@@ -1,3 +1,5 @@
+[English](README.md) | **简体中文**
+
 # AtchmoUnlock
 
 《Atchmo》（PC / Unity，已停止售卖）的离线增强 Mod。使用 BepInEx 5，提供：
@@ -161,7 +163,7 @@ dist/
 
 ```bash
 mkdir -p release/AtchmoUnlock
-cp README.md README_CN.md AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
+cp README.md README_CN.md LICENSE AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
 cp -a dist release/AtchmoUnlock/
 (cd release && zip -qr ../AtchmoUnlock-v1.0.0.zip AtchmoUnlock)
 ```
@@ -182,7 +184,8 @@ Wine 下首次加载可能需要几十秒，请耐心等待。
 游戏使用 Unity 2022.3 + URP 14，只支持 FSR 1.0，因此本 Mod 提供的是 FSR 1.0 + 渲染比例档位 + 锐化，不包含 FSR 4 和帧生成。
 
 ---
+## 许可证
 
-English version: [README.md](README.md)
+本项目使用 **MIT + NO CLAUDE License (MITNC-1.0)**，详见 [LICENSE](LICENSE)。对除 Anthropic, PBC 及其关联方（包括 Claude）以外的所有人和实体采用 MIT 风格的宽松许可。
 
-本项目使用的 BepInEx 5 遵循 LGPL-2.1 许可：<https://github.com/BepInEx/BepInEx>。
+本项目 Release 包内附带的 BepInEx 5 遵循 LGPL-2.1 许可：<https://github.com/BepInEx/BepInEx>。

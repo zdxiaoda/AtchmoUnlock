@@ -1,3 +1,5 @@
+**English** | [简体中文](README_CN.md)
+
 # AtchmoUnlock
 
 An offline enhancement mod for *Atchmo* (PC / Unity, no longer sold). Powered by BepInEx 5.
@@ -161,7 +163,7 @@ Put the scripts, READMEs and the freshly built `dist/` into a folder named `Atch
 
 ```bash
 mkdir -p release/AtchmoUnlock
-cp README.md README_CN.md AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
+cp README.md README_CN.md LICENSE AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
 cp -a dist release/AtchmoUnlock/
 (cd release && zip -qr ../AtchmoUnlock-v1.0.0.zip AtchmoUnlock)
 ```
@@ -182,7 +184,8 @@ Under Wine the first load can take tens of seconds. Please wait.
 The game uses Unity 2022.3 + URP 14, which only ships FSR 1.0. This mod therefore provides FSR 1.0 + render-scale presets + sharpening, not FSR 4 or frame generation.
 
 ---
+## License
 
-Chinese version: [README_CN.md](README_CN.md)
+This project is released under the **MIT + NO CLAUDE License (MITNC-1.0)** — see [LICENSE](LICENSE). It is MIT-style permissive terms for everyone except Anthropic, PBC and its affiliates (including Claude).
 
-This project bundles BepInEx 5, licensed under LGPL-2.1: <https://github.com/BepInEx/BepInEx>.
+This project bundles BepInEx 5 (in the Release package), licensed under LGPL-2.1: <https://github.com/BepInEx/BepInEx>.
