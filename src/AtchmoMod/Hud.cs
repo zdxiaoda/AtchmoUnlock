@@ -526,6 +526,8 @@ namespace AtchmoMod
                 }
 
                 sb.Append('\n');
+                sb.Append("   ").Append(Dim(Loc.T("原版固定机位切换（WASD 等按键）已暂停，关闭自由/跟随相机后恢复", "original stage-camera keys (WASD etc.) are paused while FreeCam/Follow is active")));
+                sb.Append('\n');
             }
             else
             {
@@ -535,6 +537,9 @@ namespace AtchmoMod
                   .Append(Key("B")).Append(Hint(Loc.T(" 半自由跟随", " semi-follow")))
                   .Append("     ").Append(Dim(Loc.T("已选 ", "selected ")))
                   .Append(FreeCam.SelectedActor >= 0 ? Accent("[" + (FreeCam.SelectedActor + 1) + "]") + " " + Strong(LiveActors.GetActorName(FreeCam.SelectedActor)) : Dim(Loc.T("无", "none")));
+                sb.Append('\n');
+                sb.Append("   ").Append(Key("WASD")).Append(Hint(Loc.T(" 等按键切换原版固定机位", " etc. switch original stage cameras"))).Append(Dim(sep))
+                  .Append(Dim(Loc.T("开启自由/跟随相机时自动停用", "disabled while FreeCam/Follow is active")));
                 sb.Append('\n');
             }
 
