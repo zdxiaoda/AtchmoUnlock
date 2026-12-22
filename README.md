@@ -4,6 +4,9 @@
 
 An offline enhancement mod for *Atchmo* (PC / Unity, no longer sold). Powered by BepInEx 5.
 
+**Play without a VR headset** — AtchmoUnlock lets the original VR-only game run on a normal desktop monitor with keyboard and mouse.
+
+- **No VR headset required** — runs on a standard flat-screen desktop display
 - **Offline play** — no Steam / network connection required
 - **All archive Lives unlocked** — every archive Live and Steam DLC show is playable
 - **Free camera / semi-free follow camera / orbit camera** — mouse + keyboard control for viewing and screenshots
