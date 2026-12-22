@@ -173,7 +173,7 @@ Put the scripts, READMEs and the freshly built `dist/` into a folder named `Atch
 
 ```bash
 mkdir -p release/AtchmoUnlock
-cp README.md README_CN.md LICENSE AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
+cp README.md README_CN.md LICENSE LICENSE-LGPL-2.1.txt THIRD_PARTY_NOTICES.md AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
 cp -a dist release/AtchmoUnlock/
 (cd release && zip -qr ../AtchmoUnlock-v1.1.0.zip AtchmoUnlock)
 ```
@@ -198,4 +198,4 @@ The game uses Unity 2022.3 + URP 14, which only ships FSR 1.0. This mod therefor
 
 This project is released under the **MIT + NO CLAUDE License (MITNC-1.0)** — see [LICENSE](LICENSE). It is MIT-style permissive terms for everyone except Anthropic, PBC and its affiliates (including Claude).
 
-This project bundles BepInEx 5 (in the Release package), licensed under LGPL-2.1: <https://github.com/BepInEx/BepInEx>.
+This project bundles BepInEx 5 (in the Release package), licensed under LGPL-2.1. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE-LGPL-2.1.txt](LICENSE-LGPL-2.1.txt); BepInEx source code: <https://github.com/BepInEx/BepInEx> (release tag `v5.4.23.6`).

@@ -173,7 +173,7 @@ dist/
 
 ```bash
 mkdir -p release/AtchmoUnlock
-cp README.md README_CN.md LICENSE AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
+cp README.md README_CN.md LICENSE LICENSE-LGPL-2.1.txt THIRD_PARTY_NOTICES.md AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
 cp -a dist release/AtchmoUnlock/
 (cd release && zip -qr ../AtchmoUnlock-v1.1.0.zip AtchmoUnlock)
 ```
@@ -198,4 +198,4 @@ Wine 下首次加载可能需要几十秒，请耐心等待。
 
 本项目使用 **MIT + NO CLAUDE License (MITNC-1.0)**，详见 [LICENSE](LICENSE)。对除 Anthropic, PBC 及其关联方（包括 Claude）以外的所有人和实体采用 MIT 风格的宽松许可。
 
-本项目 Release 包内附带的 BepInEx 5 遵循 LGPL-2.1 许可：<https://github.com/BepInEx/BepInEx>。
+本项目 Release 包内附带的 BepInEx 5 遵循 LGPL-2.1 许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [LICENSE-LGPL-2.1.txt](LICENSE-LGPL-2.1.txt)；BepInEx 源码：<https://github.com/BepInEx/BepInEx>（`v5.4.23.6`）。
