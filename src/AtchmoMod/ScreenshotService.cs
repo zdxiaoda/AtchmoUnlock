@@ -3,12 +3,49 @@ using System.Collections;
 using System.IO;
 using BepInEx;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace AtchmoMod
 {
     /// <summary>Saves a PNG of the game's current back buffer into BepInEx\screenshots\.</summary>
     internal static class ScreenshotService
     {
+        private static GameObject _backdrop;
+
+        /// <summary>Debug helper: paints a solid black overlay behind the mod UI so screenshots contain only mod UI.</summary>
+        public static void SetUiBackdrop(bool on)
+        {
+            try
+            {
+                if (on && _backdrop == null)
+                {
+                    _backdrop = new GameObject("AtchmoMod.UiBackdrop", typeof(RectTransform));
+                    UnityEngine.Object.DontDestroyOnLoad(_backdrop);
+                    var canvas = _backdrop.AddComponent<Canvas>();
+                    canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                    canvas.sortingOrder = 25000;
+                    var img = new GameObject("Black", typeof(RectTransform)).AddComponent<Image>();
+                    img.transform.SetParent(_backdrop.transform, false);
+                    img.color = Color.black;
+                    img.raycastTarget = false;
+                    RectTransform rt = img.rectTransform;
+                    rt.anchorMin = Vector2.zero;
+                    rt.anchorMax = Vector2.one;
+                    rt.offsetMin = Vector2.zero;
+                    rt.offsetMax = Vector2.zero;
+                }
+
+                if (_backdrop != null)
+                {
+                    _backdrop.SetActive(on);
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.Log.LogWarning("[Shot] backdrop toggle failed: " + e.Message);
+            }
+        }
+
         public static void Capture(string fileName)
         {
             RuntimeBehaviour rb = RuntimeBehaviour.Instance;

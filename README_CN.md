@@ -23,10 +23,10 @@ Windows 原生已实测通过；Linux + Wine 下表现一致。
 
 ## 截图
 
-| 大厅 | 自由相机 |
+| HUD（大厅） | HUD（自由相机） |
 |---|---|
 | ![大厅](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_lobby.png) | ![自由相机](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_freecam.png) |
-| **半自由跟随相机** | **视频 / 画质设置** |
+| **HUD（半自由跟随相机）** | **视频 / 画质设置** |
 | ![半自由跟随](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_follow.png) | ![画质设置](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_video_settings.png) |
 
 ---

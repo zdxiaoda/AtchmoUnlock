@@ -23,10 +23,10 @@ Tested natively on Windows; behavior under Linux + Wine is the same.
 
 ## Screenshots
 
-| Lobby | Free camera |
+| HUD (Lobby) | HUD (Free camera) |
 |---|---|
 | ![Lobby](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_lobby.png) | ![Free camera](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_freecam.png) |
-| **Semi-free follow camera** | **Video / graphics settings** |
+| **HUD (Semi-free follow camera)** | **Video / graphics settings** |
 | ![Follow](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_follow.png) | ![Video settings](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_video_settings.png) |
 
 ---

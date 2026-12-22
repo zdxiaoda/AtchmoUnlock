@@ -207,6 +207,10 @@ namespace AtchmoMod
                         Hud.Toggle();
                         return;
 
+                    case "blackout":
+                        ScreenshotService.SetUiBackdrop(a.Length > 1 && a[1].Equals("on", StringComparison.OrdinalIgnoreCase));
+                        return;
+
                     case "fps":
                         HandleOnOff(a, () => Plugin.Cfg.ShowFps.Value, v =>
                         {
