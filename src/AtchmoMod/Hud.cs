@@ -307,7 +307,7 @@ namespace AtchmoMod
 
                 // Header left
                 _headerLeft = MakeText(parent, "HeaderLeft", font, 18.5f, new Color(0.98f, 0.99f, 1f, 1f), TextAlignmentOptions.TopLeft);
-                _headerLeft.text = "<b>ATCHMO UNLOCK</b> <size=12><color=#9FB0C8>v1.0.0</color></size>";
+                _headerLeft.text = "<b>ATCHMO UNLOCK</b> <size=12><color=#9FB0C8>v1.1.0</color></size>";
                 _headerLeft.characterSpacing = 0.4f;
                 _headerLeftRect = _headerLeft.rectTransform;
                 _headerLeftRect.anchorMin = new Vector2(0f, 1f);
@@ -410,6 +410,38 @@ namespace AtchmoMod
             return "<b><color=#94A3B8>" + s + "</color></b>";
         }
 
+        private static void AppendChangedQuality(StringBuilder sb, VideoRow row, string label, ref bool any)
+        {
+            string en = VideoSettings.GetRowValue(row, out _);
+            if (string.Equals(en, "Default", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            sb.Append(Dim("  ·  ")).Append(Dim(label + " ")).Append(Strong(VideoSettings.GetRowValueDisplay(row, out _)));
+            any = true;
+        }
+
+        private static string BuildQualitySummary()
+        {
+            var sb = new StringBuilder();
+            sb.Append("MSAA ").Append(VideoSettings.EffectiveMsaa).Append("x");
+            bool any = false;
+            AppendChangedQuality(sb, VideoRow.Shadows, Loc.T("阴影", "Shadows"), ref any);
+            AppendChangedQuality(sb, VideoRow.Textures, Loc.T("纹理", "Textures"), ref any);
+            AppendChangedQuality(sb, VideoRow.Anisotropic, Loc.T("各向异性", "Aniso"), ref any);
+            AppendChangedQuality(sb, VideoRow.Lod, "LOD", ref any);
+            AppendChangedQuality(sb, VideoRow.CameraAA, Loc.T("抗锯齿", "AA"), ref any);
+            AppendChangedQuality(sb, VideoRow.VSync, Loc.T("垂直同步", "VSync"), ref any);
+            AppendChangedQuality(sb, VideoRow.FrameLimit, Loc.T("帧率上限", "FPS cap"), ref any);
+            if (!any)
+            {
+                sb.Append(Dim("  ·  ")).Append(Dim(Loc.T("其余默认", "others default")));
+            }
+
+            return sb.ToString();
+        }
+
         private static string BuildBody()
         {
             var sb = new StringBuilder();
@@ -446,20 +478,13 @@ namespace AtchmoMod
 
             sb.Append('\n');
 
-            // 画质摘要
-            sb.Append("   ").Append(Dim("MSAA ")).Append(Strong(VideoSettings.EffectiveMsaa + "x"))
-              .Append(Dim(sep)).Append(Dim(Loc.T("阴影 ", "Shadows "))).Append(Strong(VideoSettings.GetRowValueDisplay(VideoRow.Shadows, out _)))
-              .Append(Dim(sep)).Append(Dim(Loc.T("纹理 ", "Textures "))).Append(Strong(VideoSettings.GetRowValueDisplay(VideoRow.Textures, out _)))
-              .Append(Dim(sep)).Append(Dim(Loc.T("各向异性 ", "Aniso "))).Append(Strong(VideoSettings.GetRowValueDisplay(VideoRow.Anisotropic, out _)))
-              .Append(Dim(sep)).Append(Dim("LOD ")).Append(Strong(VideoSettings.GetRowValueDisplay(VideoRow.Lod, out _)))
-              .Append(Dim(sep)).Append(Dim(Loc.T("抗锯齿 ", "AA "))).Append(Strong(VideoSettings.GetRowValueDisplay(VideoRow.CameraAA, out _)));
-            sb.Append('\n');
-
-            // 视频快捷键
-            sb.Append("   ").Append(Key("F5")).Append(Hint(Loc.T(" 开关超分", " toggle FSR"))).Append("     ")
-              .Append(Key("F6")).Append(Hint(Loc.T(" 切换档位", " cycle quality"))).Append("     ")
-              .Append(Key("F8")).Append(Hint(Loc.T(" 画质设置", " video settings"))).Append("     ")
-              .Append(Key("F9")).Append(Hint(Loc.T(" 帧率", " FPS"))).Append("     ")
+            // 画质摘要（只列非默认项）+ 视频快捷键，合并成一行
+            sb.Append("   ").Append(Dim(Loc.T("画质 ", "Quality "))).Append(BuildQualitySummary())
+              .Append("     ")
+              .Append(Key("F5")).Append(Hint(Loc.T(" 超分", " FSR"))).Append(Dim(sep))
+              .Append(Key("F6")).Append(Hint(Loc.T(" 档位", " quality"))).Append(Dim(sep))
+              .Append(Key("F8")).Append(Hint(Loc.T(" 设置", " settings"))).Append(Dim(sep))
+              .Append(Key("F9")).Append(Hint(Loc.T(" 帧率", " FPS"))).Append(Dim(sep))
               .Append(Key("F10")).Append(Hint(Loc.T(" 控制台", " console")));
             sb.Append('\n');
 
@@ -474,14 +499,15 @@ namespace AtchmoMod
                 return sb.ToString().TrimEnd('\n');
             }
 
-            // ================= 自由相机 =================
+            // ================= 相机 =================
             if (FreeCam.Active)
             {
                 string camMode = FreeCam.FollowMode
                     ? Loc.T("跟随", "FOLLOW")
                     : (FreeCam.OrbitMode ? Loc.T("环绕", "ORBIT") : Loc.T("开启", "ON"));
-                sb.Append(Accent(_dot)).Append(' ').Append(Section(Loc.T("自由相机", "FREECAM"))).Append("   ")
-                  .Append(Accent(camMode)).Append("   ")
+                sb.Append(Accent(_dot)).Append(' ').Append(Section(Loc.T("相机", "CAMERA"))).Append("   ")
+                  .Append(Accent(camMode))
+                  .Append(Dim(Loc.T("（原版机位暂停）", " (stage keys paused)"))).Append("   ")
                   .Append(Strong(FreeCam.PositionText)).Append("   ")
                   .Append(Dim(Loc.T("速度 ", "speed "))).Append(Strong(FreeCam.Speed.ToString("0.0")));
 
@@ -489,18 +515,13 @@ namespace AtchmoMod
                 {
                     sb.Append("   ").Append(Dim(FreeCam.FollowText));
                 }
-                else
-                {
-                    sb.Append("   ").Append(Dim(Loc.T("已选 ", "selected ")))
-                      .Append(FreeCam.SelectedActor >= 0 ? Accent("[" + (FreeCam.SelectedActor + 1) + "]") + " " + Strong(LiveActors.GetActorName(FreeCam.SelectedActor)) : Dim(Loc.T("无", "none")));
-                }
 
                 sb.Append('\n');
 
                 sb.Append("   ");
                 if (FreeCam.FollowMode)
                 {
-                    sb.Append(Dim(Loc.T("鼠标", "Mouse"))).Append(Hint(Loc.T(" 环视偏移(受限)", " look offset (limited)")))
+                    sb.Append(Dim(Loc.T("鼠标", "Mouse"))).Append(Hint(Loc.T(" 环视偏移(受限)", " look offset")))
                       .Append(Dim(sep))
                       .Append(Key("WASD")).Append(Hint(Loc.T(" 微调位置", " lean")))
                       .Append(Dim(sep))
@@ -508,7 +529,7 @@ namespace AtchmoMod
                       .Append(Dim(sep))
                       .Append(Key("Shift")).Append(Hint(Loc.T(" 加速", " faster")))
                       .Append(Dim(sep))
-                      .Append(Key("R")).Append(Hint(Loc.T(" 复位偏移", " reset offsets")));
+                      .Append(Dim(Loc.T("右键", "RMB"))).Append(Hint(Loc.T(" 减速", " slower")));
                 }
                 else
                 {
@@ -526,24 +547,17 @@ namespace AtchmoMod
                 }
 
                 sb.Append('\n');
-                sb.Append("   ").Append(Dim(Loc.T("原版固定机位切换（WASD 等按键）已暂停，关闭自由/跟随相机后恢复", "original stage-camera keys (WASD etc.) are paused while FreeCam/Follow is active")));
-                sb.Append('\n');
             }
             else
             {
-                sb.Append(Off(_dot)).Append(' ').Append(Section(Loc.T("自由相机", "FREECAM"))).Append("   ")
-                  .Append(Off(Loc.T("关闭", "OFF"))).Append("     ")
-                  .Append(Key("F")).Append(Hint(Loc.T(" 自由飞行", " free fly"))).Append("     ")
-                  .Append(Key("B")).Append(Hint(Loc.T(" 半自由跟随", " semi-follow")))
-                  .Append("     ").Append(Dim(Loc.T("已选 ", "selected ")))
-                  .Append(FreeCam.SelectedActor >= 0 ? Accent("[" + (FreeCam.SelectedActor + 1) + "]") + " " + Strong(LiveActors.GetActorName(FreeCam.SelectedActor)) : Dim(Loc.T("无", "none")));
-                sb.Append('\n');
-                sb.Append("   ").Append(Key("WASD")).Append(Hint(Loc.T(" 等按键切换原版固定机位", " etc. switch original stage cameras"))).Append(Dim(sep))
-                  .Append(Dim(Loc.T("开启自由/跟随相机时自动停用", "disabled while FreeCam/Follow is active")));
+                sb.Append(Off(_dot)).Append(' ').Append(Section(Loc.T("相机", "CAMERA"))).Append("   ")
+                  .Append(Dim(Loc.T("原版固定机位 · WASD 等按键切换", "stock stage cameras · WASD etc."))).Append("     ")
+                  .Append(Key("F")).Append(Hint(Loc.T(" 自由飞行", " free fly"))).Append(Dim(sep))
+                  .Append(Key("B")).Append(Hint(Loc.T(" 半自由跟随", " semi-follow")));
                 sb.Append('\n');
             }
 
-            // ================= 角色与快捷键 =================
+            // ================= 角色与快捷键（合并一行） =================
             sb.Append("   ").Append(Section(Loc.T("角色", "Actors"))).Append("   ");
             for (int i = 0; i < LiveActors.ActorCount; i++)
             {
@@ -552,25 +566,22 @@ namespace AtchmoMod
                     sb.Append("      ");
                 }
 
-                sb.Append(Accent("[" + (i + 1) + "]")).Append(' ').Append(Strong(LiveActors.GetActorName(i)));
+                bool selected = i == FreeCam.SelectedActor;
+                sb.Append(selected ? Good("[" + (i + 1) + "]") : Accent("[" + (i + 1) + "]")).Append(' ').Append(Strong(LiveActors.GetActorName(i)));
             }
 
-            sb.Append('\n');
-
-            sb.Append("   ");
+            sb.Append("     ");
             if (FreeCam.Active)
             {
-                sb.Append(Key("B")).Append(Hint(Loc.T(" 半自由跟随", " semi-follow"))).Append("     ")
-                  .Append(Key("G")).Append(Hint(Loc.T(" 跳转", " jump"))).Append("     ")
-                  .Append(Key("V")).Append(Hint(Loc.T(" 环绕", " orbit"))).Append("     ")
-                  .Append(Key("R")).Append(Hint(Loc.T(" 复位", " reset"))).Append("     ")
-                  .Append(Key("1-9")).Append(Hint(Loc.T(" 选择", " select"))).Append("     ")
-                  .Append(Key("H")).Append(Hint(Loc.T(" 隐藏 HUD", " hide HUD")));
+                sb.Append(Key("B")).Append(Hint(Loc.T(" 跟随", " follow"))).Append(Dim(sep))
+                  .Append(Key("G")).Append(Hint(Loc.T(" 跳转", " jump"))).Append(Dim(sep))
+                  .Append(Key("V")).Append(Hint(Loc.T(" 环绕", " orbit"))).Append(Dim(sep))
+                  .Append(Key("R")).Append(Hint(Loc.T(" 复位", " reset"))).Append(Dim(sep))
+                  .Append(Key("1-9")).Append(Hint(Loc.T(" 选择", " select")));
             }
             else
             {
-                sb.Append(Key("1-9")).Append(Hint(Loc.T(" 选择角色", " select actor"))).Append("     ")
-                  .Append(Key("H")).Append(Hint(Loc.T(" 隐藏 HUD", " hide HUD")));
+                sb.Append(Key("1-9")).Append(Hint(Loc.T(" 选择角色", " select actor")));
             }
 
             return sb.ToString().TrimEnd('\n');

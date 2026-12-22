@@ -21,9 +21,19 @@ Tested natively on Windows; behavior under Linux + Wine is the same.
 
 ---
 
+## Screenshots
+
+| Lobby | Free camera |
+|---|---|
+| ![Lobby](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_lobby.png) | ![Free camera](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_freecam.png) |
+| **Semi-free follow camera** | **Video / graphics settings** |
+| ![Follow](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_follow.png) | ![Video settings](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_video_settings.png) |
+
+---
+
 ## Download & Install
 
-1. Open **Releases** on the repository page and download the latest `AtchmoUnlock-v1.0.0.zip`.
+1. Open **Releases** on the repository page and download the latest `AtchmoUnlock-v1.1.0.zip`.
 2. Extract it into your game folder — the folder that contains the original `Atchmo\` directory, for example:
 
 ```
@@ -165,10 +175,10 @@ Put the scripts, READMEs and the freshly built `dist/` into a folder named `Atch
 mkdir -p release/AtchmoUnlock
 cp README.md README_CN.md LICENSE AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
 cp -a dist release/AtchmoUnlock/
-(cd release && zip -qr ../AtchmoUnlock-v1.0.0.zip AtchmoUnlock)
+(cd release && zip -qr ../AtchmoUnlock-v1.1.0.zip AtchmoUnlock)
 ```
 
-Attach `AtchmoUnlock-v1.0.0.zip` to the GitHub Release; do not commit `dist/`, `vendor/bepinex/`, `release/`, or the zip to Git.
+Attach `AtchmoUnlock-v1.1.0.zip` to the GitHub Release; do not commit `dist/`, `vendor/bepinex/`, `release/`, or the zip to Git.
 
 ---
 

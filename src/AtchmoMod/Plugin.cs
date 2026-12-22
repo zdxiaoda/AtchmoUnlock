@@ -11,7 +11,7 @@ namespace AtchmoMod
     {
         public const string PluginGuid = "com.tacitly.atchnomod";
         public const string PluginName = "AtchmoUnlock";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.1.0";
 
         internal static Plugin Instance;
         internal static ManualLogSource Log;

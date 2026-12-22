@@ -21,9 +21,19 @@ Windows 原生已实测通过；Linux + Wine 下表现一致。
 
 ---
 
+## 截图
+
+| 大厅 | 自由相机 |
+|---|---|
+| ![大厅](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_lobby.png) | ![自由相机](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_freecam.png) |
+| **半自由跟随相机** | **视频 / 画质设置** |
+| ![半自由跟随](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_follow.png) | ![画质设置](https://github.com/zdxiaoda/AtchmoUnlock/releases/download/v1.1.0/screenshot_video_settings.png) |
+
+---
+
 ## 下载与安装
 
-1. 打开仓库右侧的 **Releases**，下载最新的 `AtchmoUnlock-v1.0.0.zip`。
+1. 打开仓库右侧的 **Releases**，下载最新的 `AtchmoUnlock-v1.1.0.zip`。
 2. 解压到游戏目录，也就是包含原版 `Atchmo\` 文件夹的那一层，例如：
 
 ```
@@ -165,10 +175,10 @@ dist/
 mkdir -p release/AtchmoUnlock
 cp README.md README_CN.md LICENSE AtchmoUnlock.sh AtchmoUnlock.ps1 release/AtchmoUnlock/
 cp -a dist release/AtchmoUnlock/
-(cd release && zip -qr ../AtchmoUnlock-v1.0.0.zip AtchmoUnlock)
+(cd release && zip -qr ../AtchmoUnlock-v1.1.0.zip AtchmoUnlock)
 ```
 
-把 `AtchmoUnlock-v1.0.0.zip` 上传到 GitHub Release 附件；不要把 `dist/`、`vendor/bepinex/`、`release/` 或 zip 提交到 Git。
+把 `AtchmoUnlock-v1.1.0.zip` 上传到 GitHub Release 附件；不要把 `dist/`、`vendor/bepinex/`、`release/` 或 zip 提交到 Git。
 
 ---
 
