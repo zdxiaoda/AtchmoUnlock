@@ -16,6 +16,8 @@ An offline enhancement mod for *Atchmo* (PC / Unity, no longer sold). Powered by
 > **You must use a legally obtained copy of the game and its DLC to use this mod.**
 > If the official rights holder has any objection to this project, please contact me and I will take it down immediately.
 > This project does not distribute the game itself or any pirated content; it only contains mod code and BepInEx loader files.
+>
+> This project is not affiliated with or authorized by NTT QONOQ, Inc. Using this project may violate the original *Atchmo* License Agreement; please check your local laws and the original license terms before use.
 
 Tested natively on Windows; behavior under Linux + Wine is the same.
 
